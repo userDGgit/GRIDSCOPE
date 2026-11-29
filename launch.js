@@ -1,8 +1,9 @@
 const runtime = "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.3/build/stlite.js";
 
 const app = document.getElementById("app");
-const startup = document.getElementById("startup");
 const message = document.getElementById("startup-message");
+const progress = document.getElementById("startup-progress");
+progress.hidden = false;
 
 try {
   const { mount } = await import(runtime);
@@ -32,8 +33,9 @@ try {
     disableProgressToasts: true,
   }, app);
   await _kernel.loaded;
-  startup.hidden = true;
+  message.textContent = "A calcular o cenário inicial e a preparar o diagrama da rede…";
 } catch (error) {
   console.error(error);
+  progress.hidden = true;
   message.textContent = "O motor de cálculo não arrancou. Atualiza a página para tentar novamente.";
 }
