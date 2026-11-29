@@ -4,30 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GridScope · Rede portuguesa</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.3/build/stlite.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link id="stlite-style" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.3/build/stlite.css" media="print">
   <style>
     :root { color-scheme: dark; }
     body { margin: 0; background: #0b1423; color: #e7f0fa; font: 1rem system-ui, sans-serif; }
     #startup {
-      position: fixed; inset: 0; z-index: 1000;
-      padding: 12vh max(1.25rem, calc((100vw - 38rem) / 2));
+      position: fixed; inset: 0; z-index: 1000; overflow: auto;
+      padding: clamp(1rem, 3vw, 2rem) max(1rem, calc((100vw - 66rem) / 2));
       background: #0b1423; color: #e7f0fa; line-height: 1.5;
     }
-    #startup h1 { margin: 0; font-size: 2rem; }
-    #startup p { color: #b7c9dd; }
-    #startup-progress { accent-color: #63dec5; }
-    body:has(#app .diagram-title, #app [data-testid="stException"]) #startup { display: none; }
+    #startup h1 { margin: 0; font-size: 1.8rem; }
+    #startup h2 { margin: 1rem 0 .25rem; font-size: 1.2rem; }
+    #startup p { color: #b7c9dd; margin: .25rem 0; }
+    #startup a { color: #8fdfc9; }
+    #startup-progress { accent-color: #63dec5; max-width: 100%; }
+    .initial-metrics { display: flex; gap: .8rem 2rem; flex-wrap: wrap; margin: .85rem 0 0; }
+    .initial-metrics dt { font-size: .82rem; color: #b7c9dd; }
+    .initial-metrics dd { margin: 0; font-size: 1.15rem; font-weight: 650; }
+    .initial-diagram { overflow-x: auto; margin: .5rem 0; }
+    .initial-diagram img { display: block; width: 100%; min-width: 42rem; height: auto; }
+    body:has(#app .js-plotly-plot .main-svg, #app [data-testid="stException"]) #startup { display: none; }
     footer { padding: .65rem 1.25rem; font-size: .8rem; color: #b7c9dd; border-top: 1px solid #293c54; }
     footer a { color: #8fdfc9; }
   </style>
-  <script type="module" src="./launch.js?v=4"></script>
+  <script type="module" src="./launch.js?v=5"></script>
 </head>
 <body>
-  <section id="startup" aria-live="polite">
+  <section id="startup" aria-labelledby="initial-title">
     <h1>GridScope</h1>
-    <p id="startup-message">A carregar o motor de cálculo. A primeira abertura pode demorar.</p>
-    <progress id="startup-progress" aria-label="Carregamento da aplicação" hidden></progress>
+    <p>Rede portuguesa de transporte · ATTEST 2020</p>
+    <p id="startup-message" role="status">A preparar os controlos e o motor de cálculo…</p>
+    <progress id="startup-progress" aria-label="Carregamento do motor de cálculo" hidden></progress>
     <noscript><p>Ativa o JavaScript para abrir a aplicação.</p></noscript>
+    <h2 id="initial-title">Cenário inicial</h2>
+    <p>Limites de verão · Transformador 83–122 (#538) fora de serviço · Solar B122 a 600 MW</p>
+    <dl class="initial-metrics">
+      <div><dt>Carga programada</dt><dd>663,1 MW</dd></div>
+      <div><dt>Perdas ativas nos ramos</dt><dd>2,75 MW</dd></div>
+    </dl>
+    <div class="initial-diagram" role="region" aria-label="Diagrama unifilar do cenário inicial" tabindex="0">
+      <img src="./cenario-inicial.svg" width="1100" height="580" alt="Diagrama unifilar dos 15 barramentos com fluxos, tensões e sobrecargas do cenário inicial." fetchpriority="high">
+    </div>
+    <a href="./data-sources.html">Fontes e licenças</a>
   </section>
   <main id="app"></main>
   <footer>

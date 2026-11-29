@@ -3,7 +3,9 @@ const runtime = "https://cdn.jsdelivr.net/npm/@stlite/browser@1.12.3/build/stlit
 const app = document.getElementById("app");
 const message = document.getElementById("startup-message");
 const progress = document.getElementById("startup-progress");
+const stliteStyle = document.getElementById("stlite-style");
 progress.hidden = false;
+if (stliteStyle) stliteStyle.media = "all";
 
 try {
   const { mount } = await import(runtime);
@@ -11,7 +13,7 @@ try {
     entrypoint: "app.py",
     // Mount accepts archives and requirements in Stlite 1.12.3.
     // Bundle the application packages because mount drops the installs option.
-    archives: ["./gridscope-v2.zip", "./python-deps-v1.zip"].map(url => ({
+    archives: ["./gridscope-v2.zip", "./python-deps-v2.zip"].map(url => ({
       url,
       format: "zip",
       options: { extractDir: "/home/pyodide" },
