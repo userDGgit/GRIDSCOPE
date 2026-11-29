@@ -8,7 +8,11 @@
   <style>
     :root { color-scheme: dark; }
     body { margin: 0; background: #0b1423; color: #e7f0fa; font: 1rem system-ui, sans-serif; }
-    #startup { max-width: 38rem; margin: 12vh auto; padding: 0 1.25rem; line-height: 1.5; }
+    #startup {
+      position: fixed; inset: 0; z-index: 1000;
+      padding: 12vh max(1.25rem, calc((100vw - 38rem) / 2));
+      background: #0b1423; color: #e7f0fa; line-height: 1.5;
+    }
     #startup h1 { margin: 0; font-size: 2rem; }
     #startup p { color: #b7c9dd; }
     #startup-progress { accent-color: #63dec5; }
@@ -16,7 +20,7 @@
     footer { padding: .65rem 1.25rem; font-size: .8rem; color: #b7c9dd; border-top: 1px solid #293c54; }
     footer a { color: #8fdfc9; }
   </style>
-  <script type="module" src="./launch.js?v=3"></script>
+  <script type="module" src="./launch.js?v=4"></script>
 </head>
 <body>
   <section id="startup" aria-live="polite">
